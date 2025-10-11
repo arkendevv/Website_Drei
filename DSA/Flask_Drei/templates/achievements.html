@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - Drei | ArkenDev Technologies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, 
+                #0a0a0a 0%, 
+                #1a1a1a 25%, 
+                #2a2a2a 50%, 
+                #1a1a1a 75%, 
+                #0a0a0a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating Logo Animation */
+        .floating-logos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-logo {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2) 0%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            animation: floatLogo 25s infinite linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .floating-logo img {
+            width: 40px;
+            height: 40px;
+            opacity: 0.7;
+        }
+        
+        .floating-logo:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-logo:nth-child(2) {
+            left: 25%;
+            animation-delay: 5s;
+        }
+        
+        .floating-logo:nth-child(3) {
+            left: 75%;
+            animation-delay: 10s;
+        }
+        
+        .floating-logo:nth-child(4) {
+            left: 60%;
+            animation-delay: 15s;
+        }
+        
+        .floating-logo:nth-child(5) {
+            left: 40%;
+            animation-delay: 20s;
+        }
+        
+        @keyframes floatLogo {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2) 0%, 
+                rgba(255, 140, 66, 0.15) 50%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            padding: 10px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.1);
+        }
+        
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ff6b35;
+        }
+        
+        nav a.active {
+            background: rgba(255, 107, 53, 0.2);
+            color: #ff6b35;
+        }
+        
+        .hero, .achievements-content, footer {
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 60px;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-bubble {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.1) 0%, 
+                rgba(255, 140, 66, 0.08) 25%, 
+                rgba(255, 255, 255, 0.05) 50%, 
+                rgba(255, 215, 0, 0.08) 75%, 
+                rgba(255, 107, 53, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.1), 
+                        0 0 60px rgba(255, 215, 0, 0.05);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Achievements Content */
+        .achievements-content {
+            padding: 60px 0;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .achievement-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.08) 0%, 
+                rgba(255, 140, 66, 0.06) 25%, 
+                rgba(255, 255, 255, 0.04) 50%, 
+                rgba(255, 215, 0, 0.06) 75%, 
+                rgba(255, 107, 53, 0.08) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15), 
+                        0 0 40px rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+        
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #ffd700);
+        }
+        
+        .achievement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .achievement-title {
+            color: #ff6b35;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .achievement-date {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .achievement-organization {
+            color: #cccccc;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .achievement-description {
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .achievement-impact {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 1rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            margin-top: 1rem;
+        }
+        
+        .achievement-impact h4 {
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-impact p {
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+        
+        .achievement-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        /* Featured Achievement */
+        .featured-achievement {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.12) 0%, 
+                rgba(255, 140, 66, 0.08) 25%, 
+                rgba(255, 255, 255, 0.06) 50%, 
+                rgba(255, 215, 0, 0.08) 75%, 
+                rgba(255, 107, 53, 0.12) 100%);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .featured-badge {
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.08) 0%, 
+                rgba(255, 140, 66, 0.06) 25%, 
+                rgba(255, 255, 255, 0.04) 50%, 
+                rgba(255, 215, 0, 0.06) 75%, 
+                rgba(255, 107, 53, 0.08) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            background: rgba(255, 107, 53, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #cccccc;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ff6b35;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 0.5rem;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .achievement-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating ArkenDev Logos -->
+    <div class="floating-logos">
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev" class="logo">
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Portfolio</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/education">Education</a></li>
+                            <li><a href="/experience">Experience</a></li>
+                            <li><a href="/skills">Skills</a></li>
+                            <li><a href="/achievements" class="active">Achievements</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Projects</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/projects">Portfolio Projects</a></li>
+                            <li><a href="/works">Interactive Tools</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-bubble">
+                <h1>Achievements</h1>
+                <p>Recognition and accomplishments in technology and leadership</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Content -->
+    <section class="achievements-content">
+        <div class="container">
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <h3 style="color: #ff6b35; text-align: center; margin-bottom: 2rem; font-size: 1.8rem;">Achievement Highlights</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1.86</div>
+                        <div class="stat-label">CURRENT GWA</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">COMPLETION</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1.2</div>
+                        <div class="stat-label">TECH EXPERIENCE</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievements-grid">
+                <!-- Featured Achievement -->
+                <div class="achievement-card featured-achievement">
+                    <div class="featured-badge">🏆 FEATURED ACHIEVEMENT</div>
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">TESDA NC2 Computer Systems Servicing - National Exam Passer</h3>
+                        <span class="achievement-date">2024</span>
+                    </div>
+                    <p class="achievement-organization">TESDA (Technical Education and Skills Development Authority)</p>
+                    <p class="achievement-description">
+                        Successfully passed the National Certificate Level 2 (NC2) examination for Computer Systems Servicing, 
+                        demonstrating proficiency in computer hardware maintenance, troubleshooting, and system administration. 
+                        This certification validates technical competency in computer systems servicing at a national level.
+                    </p>
+                    
+                    <div class="achievement-impact">
+                        <h4>Impact & Results:</h4>
+                        <p>• Achieved national-level certification in computer systems servicing<br>
+                        • Demonstrated technical competency in hardware maintenance<br>
+                        • Validated skills in system troubleshooting and administration<br>
+                        • Enhanced professional credibility and marketability<br>
+                        • Opened doors for technical career opportunities</p>
+                    </div>
+                    <div class="achievement-badge">🏅</div>
+                </div>
+
+                <!-- Competition Awards -->
+                <div class="achievement-card">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Division Festival of Talents - STEMazing Competition</h3>
+                        <span class="achievement-date">2023</span>
+                    </div>
+                    <p class="achievement-organization">Division Level Competition</p>
+                    <p class="achievement-description">
+                        Secured 3rd place in the Division Festival of Talents STEMazing Competition, showcasing 
+                        innovative STEM projects and demonstrating excellence in science, technology, engineering, 
+                        and mathematics applications.
+                    </p>
+                    
+                    <div class="achievement-impact">
+                        <h4>Competition Excellence:</h4>
+                        <p>Demonstrated innovative thinking and technical skills in STEM applications at the division level.</p>
+                    </div>
+                    <div class="achievement-badge">🥉</div>
+                </div>
+
+                <!-- STEMSALIKSIK Award -->
+                <div class="achievement-card">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">STEMSALIKSIK 2024</h3>
+                        <span class="achievement-date">2024</span>
+                    </div>
+                    <p class="achievement-organization">Research Competition</p>
+                    <p class="achievement-description">
+                        Achieved 2nd place in STEMSALIKSIK 2024, a prestigious research competition focusing on 
+                        STEM innovations. Presented original research findings and demonstrated advanced analytical 
+                        and problem-solving capabilities in science and technology.
+                    </p>
+                    
+                    <div class="achievement-impact">
+                        <h4>Research Excellence:</h4>
+                        <p>Showcased advanced research skills and innovative thinking in STEM fields.</p>
+                    </div>
+                    <div class="achievement-badge">🥈</div>
+                </div>
+
+                <!-- Robotics Competition -->
+                <div class="achievement-card">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Division Science and Technology Fair 2023 - Robotics Category</h3>
+                        <span class="achievement-date">2023</span>
+                    </div>
+                    <p class="achievement-organization">Division Level Robotics Competition</p>
+                    <p class="achievement-description">
+                        Secured 2nd place in the Division Science and Technology Fair 2023 Robotics Category, 
+                        demonstrating expertise in robotics design, programming, and engineering. Showcased 
+                        innovative robotic solutions and technical problem-solving abilities.
+                    </p>
+                    
+                    <div class="achievement-impact">
+                        <h4>Robotics Excellence:</h4>
+                        <p>Demonstrated advanced robotics skills and engineering capabilities at the division level.</p>
+                    </div>
+                    <div class="achievement-badge">🤖</div>
+                </div>
+
+                <!-- Music Composition Award -->
+                <div class="achievement-card">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Haraya "Harana't Paanyaya" Music Composition Making</h3>
+                        <span class="achievement-date">2023</span>
+                    </div>
+                    <p class="achievement-organization">Music Competition</p>
+                    <p class="achievement-description">
+                        Achieved 1st place in the Haraya "Harana't Paanyaya" Music Composition Making competition, 
+                        showcasing creative musical talent and composition skills. Demonstrated ability to create 
+                        original musical pieces and express artistic vision through music.
+                    </p>
+                    
+                    <div class="achievement-impact">
+                        <h4>Creative Excellence:</h4>
+                        <p>Demonstrated exceptional musical creativity and composition abilities.</p>
+                    </div>
+                    <div class="achievement-badge">🎵</div>
+                </div>
+
+                <!-- Film Making Competition -->
+                <div class="achievement-card">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">Disaster Readiness and Risk Reduction Film Making Competition</h3>
+                        <span class="achievement-date">2023</span>
+                    </div>
+                    <p class="achievement-organization">Film Making Competition</p>
+                    <p class="achievement-description">
+                        Secured 2nd place in the Disaster Readiness and Risk Reduction Film Making Competition, 
+                        demonstrating skills in video production, storytelling, and awareness creation. 
+                        Created impactful content that promotes disaster preparedness and community safety.
+                    </p>
+                    
+                    <div class="achievement-impact">
+                        <h4>Media Excellence:</h4>
+                        <p>Combined technical video skills with social awareness and community impact.</p>
+                    </div>
+                    <div class="achievement-badge">🎬</div>
+                </div>
+
+                <!-- Academic Excellence -->
+                <div class="achievement-card">
+                    <div class="achievement-header">
+                        <h3 class="achievement-title">High School Academic Excellence</h3>
+                        <span class="achievement-date">2022 - 2024</span>
+                    </div>
+                    <p class="achievement-organization">Gen. Juan Castaneda Senior High School</p>
+                    <p class="achievement-description">
+                        Graduated with High Honors from Senior High School STEM track, earning recognition as 
+                        Best in Research, 3x Robotics Awardee, and Division Research Competitor. Demonstrated 
+                        consistent academic excellence while actively participating in competitions and leadership roles.
+                    </p>
+                    
+                    <div class="achievement-impact">
+                        <h4>Academic Recognition:</h4>
+                        <p>Balanced academic excellence with active participation in competitions and leadership activities.</p>
+                    </div>
+                    <div class="achievement-badge">🎓</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/arkendevv" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.facebook.com/share/19z5GCeerT/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.linkedin.com/in/arkendevv/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <p>&copy; 2024 Drei | ArkenDev Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

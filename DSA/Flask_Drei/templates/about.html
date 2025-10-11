@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Drei | ArkenDev Technologies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, 
+                #0a0a0a 0%, 
+                #1a1a1a 25%, 
+                #2a2a2a 50%, 
+                #1a1a1a 75%, 
+                #0a0a0a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating Logo Animation */
+        .floating-logos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-logo {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2) 0%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            animation: floatLogo 25s infinite linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .floating-logo img {
+            width: 40px;
+            height: 40px;
+            opacity: 0.7;
+        }
+        
+        .floating-logo:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-logo:nth-child(2) {
+            left: 25%;
+            animation-delay: 5s;
+        }
+        
+        .floating-logo:nth-child(3) {
+            left: 75%;
+            animation-delay: 10s;
+        }
+        
+        .floating-logo:nth-child(4) {
+            left: 60%;
+            animation-delay: 15s;
+        }
+        
+        .floating-logo:nth-child(5) {
+            left: 40%;
+            animation-delay: 20s;
+        }
+        
+        @keyframes floatLogo {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2) 0%, 
+                rgba(255, 140, 66, 0.15) 50%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            padding: 10px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.1);
+        }
+        
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .nav-dropdown {
+            position: relative;
+        }
+        
+        .dropdown-toggle {
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .dropdown-toggle::after {
+            content: ' ▼';
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+        
+        .dropdown-toggle.active::after {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(25px);
+            border-radius: 20px;
+            padding: 1.5rem 0;
+            min-width: 250px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 107, 53, 0.1);
+            transform: translateX(-50%) translateY(-10px) scale(0.95);
+        }
+        
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+        
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .dropdown-menu li {
+            margin: 0;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 0;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        .dropdown-menu a:hover {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 215, 0, 0.1));
+            color: #ff6b35;
+            transform: translateX(5px);
+        }
+        
+        .dropdown-menu a.active {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 215, 0, 0.15));
+            color: #ffd700;
+        }
+        
+        .dropdown-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 15px;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ff6b35;
+        }
+        
+        nav a.active {
+            background: rgba(255, 107, 53, 0.2);
+            color: #ff6b35;
+        }
+        
+        .hero, .about-content, footer {
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 60px;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-bubble {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.1) 0%, 
+                rgba(255, 140, 66, 0.08) 25%, 
+                rgba(255, 255, 255, 0.05) 50%, 
+                rgba(255, 215, 0, 0.08) 75%, 
+                rgba(255, 107, 53, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.1), 
+                        0 0 60px rgba(255, 215, 0, 0.05);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* About Content */
+        .about-content {
+            padding: 60px 0;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .about-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.08) 0%, 
+                rgba(255, 140, 66, 0.06) 25%, 
+                rgba(255, 255, 255, 0.04) 50%, 
+                rgba(255, 215, 0, 0.06) 75%, 
+                rgba(255, 107, 53, 0.08) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15), 
+                        0 0 40px rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+        
+        .about-card h3 {
+            color: #ff6b35;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about-card p {
+            color: #cccccc;
+            margin-bottom: 1rem;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .skill-item {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            background: rgba(255, 107, 53, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .skill-item span {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ff6b35;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            .nav-dropdown {
+                position: static;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                transform: none !important;
+                opacity: 0;
+                visibility: hidden;
+                background: rgba(0, 0, 0, 0.9);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                border: 1px solid rgba(255, 107, 53, 0.2);
+                padding: 0.5rem 0;
+                margin-top: 0.5rem;
+                border-radius: 10px;
+            }
+            
+            .dropdown-menu.show {
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .dropdown-menu::before {
+                display: none;
+            }
+            
+            .dropdown-menu a {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating ArkenDev Logos -->
+    <div class="floating-logos">
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev" class="logo">
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about" class="active">About</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Portfolio</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/education">Education</a></li>
+                            <li><a href="/experience">Experience</a></li>
+                            <li><a href="/skills">Skills</a></li>
+                            <li><a href="/achievements">Achievements</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Projects</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/projects">Portfolio Projects</a></li>
+                            <li><a href="/works">Interactive Tools</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-bubble">
+                <h1>About Me</h1>
+                <p>Aspiring Tech Influencer/Ambassador | Full Stack Web Developer | Computer Engineering Tutor | Passionate Tech & Life Vlogger</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-grid">
+                <!-- Personal Story -->
+                <div class="about-card">
+                    <h3>My Preface</h3>
+                    <p>I'm <strong>Drei</strong>, an aspiring Full-Stack Web Developer currently pursuing a Bachelor's degree in Computer Engineering. When i was in my Senior Highschool years, me and my team have been competing for Science and Technology Fairs in Robotics Team Category and due to potential problems of integrating a website for our prototype, I've come to understand and has keen interest in building websites from no expecience followed with pursuing Computer Engineering intact with both Software and Hardware.</p>
+                    <p>My continuous learning and dedication led me to passionatly hone my digital and programming skills and make use of creating something that can be both beneficial to myself and to the people as we, future engineers are problem solvers.</p>
+                </div>
+
+                <!-- Education -->
+                <div class="about-card">
+                    <h3>Education</h3>
+                    <p><strong>Bachelor of Science in Computer Engineering (BSCPE)</strong></p>
+                    <p>2nd Year - Polytechnic University of the Philippines Main Campus</p>
+                    <br> 
+                    <p>Chosen Major: </p>
+                    <ul style="color: #cccccc; margin-left: 1rem;">
+                    
+                        <li><strong> First Choice: </strong>Software Development</li>
+                        <li><strong>2nd Choice: </strong>Data Science / Big Data</li>
+                        <li><strong>3rd Choice: </strong>Machine Learning and AI</li>
+                    </ul>
+                    <br>
+                    <p><strong>Senior High School - Science, Technology, Engineering, and Mathematics (STEM)</strong></p>
+                    <p>Gen. Juan Castaneda Senior Highschool</p>
+
+                    <ul style="color: #cccccc; margin-left: 1rem;">
+                        <li>Rizal National Science High School</li>
+                        <li>Graduated with High Honors - With Distinction of</li>
+                        <ul>
+                            <li>Best in Research</li>
+                            <li>3x Awardee in Robotics</li>
+                            <li>Division Research Competitor</li>
+                        </ul>
+                    </ul>
+                </div>
+
+                <!-- Skills -->
+                <div class="about-card">
+                    <h3>Technical Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <span>HTML</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Python</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Arduino Hardware Programming</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Computer Systems Servicing</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Photo and Video Editing</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Flask Web Development <strong>(In Progress)</strong></span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Leadership</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Communication and Public Speaking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="about-card">
+                    <h3>Experience & Leadership</h3>
+                    <p><strong>Social Media Assistant Head | PUP The Programmers Guild</strong></p>
+                    <p>Works mainly for assistance in terms of editing, displaying, and engaging social media posts for tech upcoming events and collaborations related to the organization.</p>
+                    <p><strong>Key Achievements:</strong></p>
+                    <ul style="color: #cccccc; margin-left: 1rem;">
+                        <li>Designed public materials for posting</li>
+                        <li>Have lead whole creatives team for flagship events</li>
+                        <li>Contributed to the creative solutions from problems encountered by the team</li>
+                        <li>Built client to team relationships and partnerships</li>
+                    </ul>
+                </div>
+
+                <!-- Interests -->
+                <div class="about-card">
+                    <h3>Interests & Passions</h3>
+                    <p>Beyond coding, I'm passionate about:</p>
+                    <ul style="color: #cccccc; margin-left: 1rem;">
+                        <li>IoT and Smart Home Technologies</li>
+                        <li>Machine Learning and AI</li>
+                        <li>Cybersecurity and Ethical Hacking</li>
+                        <li>Open Source Contributions</li>
+                        <li>Tech Entrepreneurship</li>
+                        <li>Mentoring and Teaching</li>
+                    </ul>
+                </div>
+
+                <!-- Goals -->
+                <div class="about-card">
+                    <h3>Career Aspirations & Dreams</h3>
+                    <p>My vision for the future encompasses multiple exciting paths:</p>
+                    <ul style="color: #cccccc; margin-left: 1rem;">
+                        <li><strong>Tech Influencer/Ambassador:</strong> Inspire others through authentic tech content and education</li>
+                        <li><strong>Full Stack Web Developer:</strong> Master both frontend and backend technologies to create comprehensive solutions</li>
+                        <li><strong>Computer Engineering Tutor:</strong> Share knowledge and mentor the next generation of engineers</li>
+                        <li><strong>Passionate Vlogger:</strong> Document my tech journey and life experiences to connect with a broader audience</li>
+                    </ul>
+                    <p>I believe in the power of technology to solve real-world problems and am committed to continuous learning and growth in this ever-evolving field.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/arkendevv" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.facebook.com/share/19z5GCeerT/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.linkedin.com/in/arkendevv/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <p>&copy; 2024 Drei | ArkenDev Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Dropdown Overlay -->
+    <div class="dropdown-overlay" id="dropdownOverlay"></div>
+
+    <script>
+        // Dropdown functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            const dropdownOverlay = document.getElementById('dropdownOverlay');
+            
+            dropdownToggles.forEach(toggle => {
+                const dropdown = toggle.parentElement.querySelector('.dropdown-menu');
+                
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close all other dropdowns
+                    dropdownToggles.forEach(otherToggle => {
+                        if (otherToggle !== toggle) {
+                            const otherDropdown = otherToggle.parentElement.querySelector('.dropdown-menu');
+                            otherDropdown.classList.remove('show');
+                            otherToggle.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    dropdown.classList.toggle('show');
+                    toggle.classList.toggle('active');
+                    
+                    // Show/hide overlay
+                    if (dropdown.classList.contains('show')) {
+                        dropdownOverlay.classList.add('show');
+                    } else {
+                        dropdownOverlay.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Close dropdown when clicking overlay
+            dropdownOverlay.addEventListener('click', function() {
+                dropdownToggles.forEach(toggle => {
+                    const dropdown = toggle.parentElement.querySelector('.dropdown-menu');
+                    dropdown.classList.remove('show');
+                    toggle.classList.remove('active');
+                });
+                dropdownOverlay.classList.remove('show');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.nav-dropdown')) {
+                    dropdownToggles.forEach(toggle => {
+                        const dropdown = toggle.parentElement.querySelector('.dropdown-menu');
+                        dropdown.classList.remove('show');
+                        toggle.classList.remove('active');
+                    });
+                    dropdownOverlay.classList.remove('show');
+                }
+            });
+            
+            // Close dropdown on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    dropdownToggles.forEach(toggle => {
+                        const dropdown = toggle.parentElement.querySelector('.dropdown-menu');
+                        dropdown.classList.remove('show');
+                        toggle.classList.remove('active');
+                    });
+                    dropdownOverlay.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

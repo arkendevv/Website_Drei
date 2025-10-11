@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Drei | ArkenDev Technologies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, 
+                #0a0a0a 0%, 
+                #1a1a1a 25%, 
+                #2a2a2a 50%, 
+                #1a1a1a 75%, 
+                #0a0a0a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating Logo Animation */
+        .floating-logos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-logo {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2) 0%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            animation: floatLogo 25s infinite linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .floating-logo img {
+            width: 40px;
+            height: 40px;
+            opacity: 0.7;
+        }
+        
+        .floating-logo:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-logo:nth-child(2) {
+            left: 25%;
+            animation-delay: 5s;
+        }
+        
+        .floating-logo:nth-child(3) {
+            left: 75%;
+            animation-delay: 10s;
+        }
+        
+        .floating-logo:nth-child(4) {
+            left: 60%;
+            animation-delay: 15s;
+        }
+        
+        .floating-logo:nth-child(5) {
+            left: 40%;
+            animation-delay: 20s;
+        }
+        
+        @keyframes floatLogo {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2) 0%, 
+                rgba(255, 140, 66, 0.15) 50%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            padding: 10px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.1);
+        }
+        
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 15px;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ff6b35;
+        }
+        
+        nav a.active {
+            background: rgba(255, 107, 53, 0.2);
+            color: #ff6b35;
+        }
+        
+        .hero, .projects-content, footer {
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 60px;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-bubble {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.1) 0%, 
+                rgba(255, 140, 66, 0.08) 25%, 
+                rgba(255, 255, 255, 0.05) 50%, 
+                rgba(255, 215, 0, 0.08) 75%, 
+                rgba(255, 107, 53, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.1), 
+                        0 0 60px rgba(255, 215, 0, 0.05);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Projects Content */
+        .projects-content {
+            padding: 60px 0;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .project-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.08) 0%, 
+                rgba(255, 140, 66, 0.06) 25%, 
+                rgba(255, 255, 255, 0.04) 50%, 
+                rgba(255, 215, 0, 0.06) 75%, 
+                rgba(255, 107, 53, 0.08) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15), 
+                        0 0 40px rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .project-title {
+            color: #ff6b35;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .project-status {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .project-description {
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-tag {
+            background: rgba(255, 107, 53, 0.1);
+            color: #ff6b35;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .project-link {
+            background: rgba(255, 107, 53, 0.2);
+            color: #ff6b35;
+            padding: 0.8rem 1.5rem;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .project-link:hover {
+            background: rgba(255, 107, 53, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .project-link.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .project-link.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ff6b35;
+        }
+        
+        /* Featured Project */
+        .featured-project {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.12) 0%, 
+                rgba(255, 140, 66, 0.08) 25%, 
+                rgba(255, 255, 255, 0.06) 50%, 
+                rgba(255, 215, 0, 0.08) 75%, 
+                rgba(255, 107, 53, 0.12) 100%);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+        
+        .featured-badge {
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ff6b35;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .project-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating ArkenDev Logos -->
+    <div class="floating-logos">
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev" class="logo">
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Portfolio</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/education">Education</a></li>
+                            <li><a href="/experience">Experience</a></li>
+                            <li><a href="/skills">Skills</a></li>
+                            <li><a href="/achievements">Achievements</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Projects</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/projects" class="active">Portfolio Projects</a></li>
+                            <li><a href="/works">Interactive Tools</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-bubble">
+                <h1>My Projects</h1>
+                <p>Innovative solutions bridging software and hardware</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Content -->
+    <section class="projects-content">
+        <div class="container">
+            <div class="projects-grid">
+                <!-- Featured Project -->
+                <div class="project-card featured-project">
+                    <div class="featured-badge">⭐ FEATURED PROJECT</div>
+                    <div class="project-header">
+                        <h3 class="project-title">Coasyst: Arduino-Based Carbon Monoxide Sensor and Alert System</h3>
+                        <span class="project-status">Completed</span>
+                    </div>
+                    <p class="project-description">
+                        A fully functional prototype cased in a small hardware enclosure designed for tracking carbon monoxide levels and providing real-time alerts. Built with Arduino, featuring sensor integration, alert mechanisms, and user interface for safety applications. This project demonstrates expertise in embedded systems, sensor integration, and hardware-software interfacing.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">Sensor Integration</span>
+                        <span class="tech-tag">Hardware Design</span>
+                        <span class="tech-tag">Safety Systems</span>
+                        <span class="tech-tag">Alert Mechanisms</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Details</a>
+                        <a href="#" class="project-link secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Aectra: Arduino-Based Electricity Consumption Analysis Meter System</h3>
+                        <span class="project-status">Completed</span>
+                    </div>
+                    <p class="project-description">
+                        An innovative electricity monitoring system that analyzes power consumption patterns using Arduino-based sensors. Provides detailed consumption analytics and helps optimize energy usage for residential and commercial applications. Features real-time monitoring, data logging, and consumption pattern analysis to promote energy efficiency.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">Energy Monitoring</span>
+                        <span class="tech-tag">Data Analysis</span>
+                        <span class="tech-tag">IoT Concepts</span>
+                        <span class="tech-tag">Power Management</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Details</a>
+                        <a href="#" class="project-link secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <!-- Future Projects Notice -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Future Team Projects</h3>
+                        <span class="project-status">Coming Soon</span>
+                    </div>
+                    <p class="project-description">
+                        will be working on collaborative projects with any team in the future. These projects will showcase advanced full-stack development skills, modern web technologies, and innovative solutions. Stay tuned for updates on our upcoming team projects that will demonstrate our collective expertise in software development and technology innovation. Thanks!
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Team Collaboration</span>
+                        <span class="tech-tag">Full-Stack Development</span>
+                        <span class="tech-tag">Modern Technologies</span>
+                        <span class="tech-tag">Innovation</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="/contact" class="project-link">Get Updates</a>
+                        <a href="#" class="project-link secondary">Follow Progress</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/arkendevv" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.facebook.com/share/19z5GCeerT/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.linkedin.com/in/arkendevv/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <p>&copy; 2024 Drei | ArkenDev Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+

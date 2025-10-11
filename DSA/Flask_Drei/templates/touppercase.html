@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Works - String Converter & Area Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, 
+                #0a0a0a 0%, 
+                #1a1a1a 25%, 
+                #2a2a2a 50%, 
+                #1a1a1a 75%, 
+                #0a0a0a 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        
+        .section {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.08) 0%, 
+                rgba(255, 140, 66, 0.06) 25%, 
+                rgba(255, 255, 255, 0.04) 50%, 
+                rgba(255, 215, 0, 0.06) 75%, 
+                rgba(255, 107, 53, 0.08) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.08);
+        }
+        
+        .section h2 {
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #cccccc;
+            font-weight: 600;
+        }
+        
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: rgba(255, 107, 53, 0.1);
+        }
+        
+        input[type="text"]::placeholder, input[type="number"]::placeholder {
+            color: #999999;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            color: #000;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ff6b35;
+        }
+        
+        .result {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            margin-top: 1rem;
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        .error-message {
+            background: rgba(255, 0, 0, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            margin-top: 1rem;
+            color: #ff4444;
+            font-weight: 600;
+        }
+        
+        .form-group input:invalid {
+            border-color: rgba(255, 0, 0, 0.3);
+        }
+        
+        .form-group input:valid {
+            border-color: rgba(0, 255, 0, 0.3);
+        }
+        
+        .area-calculator {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .calculator-box {
+            background: rgba(255, 107, 53, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+        
+        .calculator-box h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .formula {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #ffd700;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .area-calculator {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Functional Interactive Input Tools!</h1>
+        
+        <!-- String Converter Section -->
+        <div class="section">
+            <h2>String Converter</h2>
+            <form action="/works" method="post">
+                <div class="form-group">
+                    <label for="inputString">Enter a string:</label>
+                    <input type="text" id="inputString" name="inputString" placeholder="Type your text here...">
+                </div>
+                <button type="submit" class="btn">Convert to Uppercase</button>
+            </form>
+
+            {% if result %}
+            <div class="result">
+                <strong>Converted string:</strong> {{ result }}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Area Calculator Section -->
+        <div class="section">
+            <h2>Area Calculator</h2>
+            <p style="color: #cccccc; margin-bottom: 1.5rem;">Calculate the area of different geometric shapes by entering the required measurements.</p>
+            
+            <div class="area-calculator">
+                <!-- Circle Area Calculator -->
+                <div class="calculator-box">
+                    <h3>Area of Circle</h3>
+                    <div class="formula">Formula: A = π × r²</div>
+                    <form method="POST" id="circleForm">
+                        <div class="form-group">
+                            <label for="radius">Radius (r):</label>
+                            <input type="number" id="radius" name="radius" step="0.01" placeholder="Enter radius" required>
+                        </div>
+                        <button type="submit" class="btn">Calculate Area</button>
+                        <button type="button" class="btn btn-secondary" onclick="clearCircle()">Clear</button>
+                    </form>
+                    {% if circle_result %}
+                    <div class="result">
+                        <strong>Circle Area Calculation:</strong><br>
+                        Radius: {{ circle_result.radius }} units<br>
+                        Area = {{ circle_result.formula }} square units
+                    </div>
+                    {% endif %}
+                    {% if error_message and 'radius' in request.form %}
+                    <div class="error-message">{{ error_message }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Triangle Area Calculator -->
+                <div class="calculator-box">
+                    <h3>Area of Triangle</h3>
+                    <div class="formula">Formula: A = ½ × base × height</div>
+                    <form method="POST" id="triangleForm">
+                        <div class="form-group">
+                            <label for="base">Base:</label>
+                            <input type="number" id="base" name="base" step="0.01" placeholder="Enter base length" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height:</label>
+                            <input type="number" id="height" name="height" step="0.01" placeholder="Enter height" required>
+                        </div>
+                        <button type="submit" class="btn">Calculate Area</button>
+                        <button type="button" class="btn btn-secondary" onclick="clearTriangle()">Clear</button>
+                    </form>
+                    {% if triangle_result %}
+                    <div class="result">
+                        <strong>Triangle Area Calculation:</strong><br>
+                        Base: {{ triangle_result.base }} units<br>
+                        Height: {{ triangle_result.height }} units<br>
+                        Area = {{ triangle_result.formula }} square units
+                    </div>
+                    {% endif %}
+                    {% if error_message and 'base' in request.form %}
+                    <div class="error-message">{{ error_message }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced form validation and user experience
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add real-time validation feedback
+            const inputs = document.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    validateInput(this);
+                });
+                
+                input.addEventListener('blur', function() {
+                    validateInput(this);
+                });
+            });
+            
+            // Form submission with loading states
+            const forms = document.querySelectorAll('form[method="POST"]');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    
+                    // Add loading state
+                    submitBtn.textContent = 'Calculating...';
+                    submitBtn.disabled = true;
+                    
+                    // Re-enable after a short delay (in case of errors)
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                });
+            });
+            
+            // Auto-focus on first input when page loads
+            const firstInput = document.querySelector('input[type="text"], input[type="number"]');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        });
+        
+        function validateInput(input) {
+            const value = parseFloat(input.value);
+            const isValid = !isNaN(value) && value > 0;
+            
+            if (input.value === '') {
+                input.style.borderColor = 'rgba(255, 107, 53, 0.3)';
+                return;
+            }
+            
+            if (isValid) {
+                input.style.borderColor = 'rgba(0, 255, 0, 0.5)';
+                input.style.boxShadow = '0 0 10px rgba(0, 255, 0, 0.2)';
+            } else {
+                input.style.borderColor = 'rgba(255, 0, 0, 0.5)';
+                input.style.boxShadow = '0 0 10px rgba(255, 0, 0, 0.2)';
+            }
+            
+            // Reset shadow after animation
+            setTimeout(() => {
+                input.style.boxShadow = '';
+            }, 300);
+        }
+        
+        function clearCircle() {
+            document.getElementById('radius').value = '';
+            document.getElementById('radius').style.borderColor = 'rgba(255, 107, 53, 0.3)';
+            // Remove any existing results
+            const resultDiv = document.querySelector('#circleForm').parentElement.querySelector('.result');
+            if (resultDiv) {
+                resultDiv.remove();
+            }
+            const errorDiv = document.querySelector('#circleForm').parentElement.querySelector('.error-message');
+            if (errorDiv) {
+                errorDiv.remove();
+            }
+        }
+        
+        function clearTriangle() {
+            document.getElementById('base').value = '';
+            document.getElementById('height').value = '';
+            document.getElementById('base').style.borderColor = 'rgba(255, 107, 53, 0.3)';
+            document.getElementById('height').style.borderColor = 'rgba(255, 107, 53, 0.3)';
+            // Remove any existing results
+            const resultDiv = document.querySelector('#triangleForm').parentElement.querySelector('.result');
+            if (resultDiv) {
+                resultDiv.remove();
+            }
+            const errorDiv = document.querySelector('#triangleForm').parentElement.querySelector('.error-message');
+            if (errorDiv) {
+                errorDiv.remove();
+            }
+        }
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+Enter to submit forms
+            if (e.ctrlKey && e.key === 'Enter') {
+                const activeElement = document.activeElement;
+                if (activeElement && activeElement.form) {
+                    activeElement.form.submit();
+                }
+            }
+            
+            // Escape to clear forms
+            if (e.key === 'Escape') {
+                const activeElement = document.activeElement;
+                if (activeElement && activeElement.form) {
+                    if (activeElement.form.id === 'circleForm') {
+                        clearCircle();
+                    } else if (activeElement.form.id === 'triangleForm') {
+                        clearTriangle();
+                    }
+                }
+            }
+        });
+        
+        // Add smooth scrolling for better UX
+        function smoothScrollToElement(element) {
+            element.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+        
+        // Auto-scroll to results when they appear
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'childList') {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.classList && (node.classList.contains('result') || node.classList.contains('error-message'))) {
+                            setTimeout(() => {
+                                smoothScrollToElement(node);
+                            }, 100);
+                        }
+                    });
+                }
+            });
+        });
+        
+        // Start observing
+        const calculatorBoxes = document.querySelectorAll('.calculator-box');
+        calculatorBoxes.forEach(box => {
+            observer.observe(box, { childList: true, subtree: true });
+        });
+    </script>
+</body>
+</html>
+

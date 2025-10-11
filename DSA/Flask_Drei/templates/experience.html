@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience - Drei | ArkenDev Technologies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, 
+                #0a0a0a 0%, 
+                #1a1a1a 25%, 
+                #2a2a2a 50%, 
+                #1a1a1a 75%, 
+                #0a0a0a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Floating Logo Animation */
+        .floating-logos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-logo {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2) 0%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            animation: floatLogo 25s infinite linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .floating-logo img {
+            width: 40px;
+            height: 40px;
+            opacity: 0.7;
+        }
+        
+        .floating-logo:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-logo:nth-child(2) {
+            left: 25%;
+            animation-delay: 5s;
+        }
+        
+        .floating-logo:nth-child(3) {
+            left: 75%;
+            animation-delay: 10s;
+        }
+        
+        .floating-logo:nth-child(4) {
+            left: 60%;
+            animation-delay: 15s;
+        }
+        
+        .floating-logo:nth-child(5) {
+            left: 40%;
+            animation-delay: 20s;
+        }
+        
+        @keyframes floatLogo {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2) 0%, 
+                rgba(255, 140, 66, 0.15) 50%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            padding: 10px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.1);
+        }
+        
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ff6b35;
+        }
+        
+        nav a.active {
+            background: rgba(255, 107, 53, 0.2);
+            color: #ff6b35;
+        }
+        
+        .hero, .experience-content, footer {
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 60px;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-bubble {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.1) 0%, 
+                rgba(255, 140, 66, 0.08) 25%, 
+                rgba(255, 255, 255, 0.05) 50%, 
+                rgba(255, 215, 0, 0.08) 75%, 
+                rgba(255, 107, 53, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.1), 
+                        0 0 60px rgba(255, 215, 0, 0.05);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Experience Content */
+        .experience-content {
+            padding: 60px 0;
+        }
+        
+        .experience-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #ff6b35, #ffd700);
+            transform: translateX(-50%);
+        }
+        
+        .experience-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+        }
+        
+        .experience-item:nth-child(odd) {
+            left: 0;
+            padding-right: 2rem;
+        }
+        
+        .experience-item:nth-child(even) {
+            left: 50%;
+            padding-left: 2rem;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6b35;
+            border-radius: 50%;
+            top: 0;
+            border: 4px solid #0a0a0a;
+        }
+        
+        .experience-item:nth-child(odd)::before {
+            right: -10px;
+        }
+        
+        .experience-item:nth-child(even)::before {
+            left: -10px;
+        }
+        
+        .experience-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.08) 0%, 
+                rgba(255, 140, 66, 0.06) 25%, 
+                rgba(255, 255, 255, 0.04) 50%, 
+                rgba(255, 215, 0, 0.06) 75%, 
+                rgba(255, 107, 53, 0.08) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 107, 53, 0.15);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15), 
+                        0 0 40px rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .experience-title {
+            color: #ff6b35;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .experience-period {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .experience-company {
+            color: #cccccc;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .experience-description {
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .achievements-list {
+            margin-top: 1rem;
+        }
+        
+        .achievements-list h4 {
+            color: #ff6b35;
+            margin-bottom: 0.8rem;
+        }
+        
+        .achievements-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .achievements-list li {
+            color: #cccccc;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .achievements-list li::before {
+            content: '▶';
+            color: #ff6b35;
+            position: absolute;
+            left: 0;
+        }
+        
+        .skills-used {
+            margin-top: 1rem;
+        }
+        
+        .skills-used h4 {
+            color: #ff6b35;
+            margin-bottom: 0.8rem;
+        }
+        
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: rgba(255, 107, 53, 0.1);
+            color: #ff6b35;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ff6b35;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 0.5rem;
+            }
+            
+            .experience-timeline::before {
+                left: 20px;
+            }
+            
+            .experience-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 3rem !important;
+                padding-right: 0 !important;
+            }
+            
+            .experience-item::before {
+                left: 10px !important;
+                right: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating ArkenDev Logos -->
+    <div class="floating-logos">
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+        <div class="floating-logo">
+            <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev">
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <img src="{{ url_for('static', filename='images/arken_logo.png') }}" alt="ArkenDev" class="logo">
+                </div>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Portfolio</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/education">Education</a></li>
+                            <li><a href="/experience" class="active">Experience</a></li>
+                            <li><a href="/skills">Skills</a></li>
+                            <li><a href="/achievements">Achievements</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Projects</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/projects">Portfolio Projects</a></li>
+                            <li><a href="/works">Interactive Tools</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-bubble">
+                <h1>Work Experience</h1>
+                <p>Professional journey and leadership roles</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Content -->
+    <section class="experience-content">
+        <div class="container">
+            <div class="experience-timeline">
+                <!-- Current College Organizations -->
+                <div class="experience-item">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <h3 class="experience-title">Social Media Assistant Head</h3>
+                            <span class="experience-period">2024 - Present</span>
+                        </div>
+                        <p class="experience-company">PUP The Programmers Guild (TPG)</p>
+                        <p class="experience-description">
+                            Leading social media initiatives for PUP's premier programming organization. Responsible for 
+                            creating engaging content, managing digital presence, and coordinating creative teams for 
+                            flagship events and collaborations.
+                        </p>
+                        
+                        <div class="achievements-list">
+                            <h4>Key Achievements:</h4>
+                            <ul>
+                                <li>Designed public materials for social media posting</li>
+                                <li>Led creative teams for flagship events</li>
+                                <li>Contributed creative solutions to team challenges</li>
+                                <li>Built client-to-team relationships and partnerships</li>
+                                <li>Enhanced organization's digital presence and engagement</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skills-used">
+                            <h4>Skills Applied:</h4>
+                            <div class="skills-tags">
+                                <span class="skill-tag">Social Media Management</span>
+                                <span class="skill-tag">Content Creation</span>
+                                <span class="skill-tag">Team Leadership</span>
+                                <span class="skill-tag">Creative Design</span>
+                                <span class="skill-tag">Event Coordination</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cybersecurity Role -->
+                <div class="experience-item">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <h3 class="experience-title">Cybersecurity Cadet</h3>
+                            <span class="experience-period">2024 - Present</span>
+                        </div>
+                        <p class="experience-company">Google Developer Groups PUP (GDG)</p>
+                        <p class="experience-description">
+                            Active member of Google Developer Groups focusing on cybersecurity initiatives and 
+                            technology development. Participating in workshops, hackathons, and collaborative 
+                            projects with industry professionals and fellow developers.
+                        </p>
+                        
+                        <div class="achievements-list">
+                            <h4>Key Achievements:</h4>
+                            <ul>
+                                <li>Participated in cybersecurity workshops and training</li>
+                                <li>Collaborated on Google technology projects</li>
+                                <li>Attended developer conferences and events</li>
+                                <li>Contributed to open source initiatives</li>
+                                <li>Networked with industry professionals</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skills-used">
+                            <h4>Skills Applied:</h4>
+                            <div class="skills-tags">
+                                <span class="skill-tag">Cybersecurity</span>
+                                <span class="skill-tag">Google Technologies</span>
+                                <span class="skill-tag">Collaboration</span>
+                                <span class="skill-tag">Open Source</span>
+                                <span class="skill-tag">Professional Networking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DataCamp Scholar -->
+                <div class="experience-item">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <h3 class="experience-title">DataCamp Scholar</h3>
+                            <span class="experience-period">2024 - Present</span>
+                        </div>
+                        <p class="experience-company">DataCamp</p>
+                        <p class="experience-description">
+                            Selected as a DataCamp Scholar, gaining access to comprehensive data science and 
+                            programming courses. Completing the Associate Python Developer track while expanding 
+                            knowledge in data analysis, machine learning, and statistical programming.
+                        </p>
+                        
+                        <div class="achievements-list">
+                            <h4>Key Achievements:</h4>
+                            <ul>
+                                <li>Completed Associate Python Developer Course</li>
+                                <li>Advanced data analysis and visualization skills</li>
+                                <li>Learned statistical programming techniques</li>
+                                <li>Applied Python for data science projects</li>
+                                <li>Gained industry-recognized certifications</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skills-used">
+                            <h4>Skills Applied:</h4>
+                            <div class="skills-tags">
+                                <span class="skill-tag">Python Programming</span>
+                                <span class="skill-tag">Data Analysis</span>
+                                <span class="skill-tag">Statistical Analysis</span>
+                                <span class="skill-tag">Data Visualization</span>
+                                <span class="skill-tag">Machine Learning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High School Leadership -->
+                <div class="experience-item">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <h3 class="experience-title">High School Leadership Positions</h3>
+                            <span class="experience-period">2022 - 2024</span>
+                        </div>
+                        <p class="experience-company">Gen. Juan Castaneda Senior High School</p>
+                        <p class="experience-description">
+                            Demonstrated strong leadership skills through various organizational roles and 
+                            classroom positions. Led initiatives in mathematics, multimedia production, 
+                            and student governance while maintaining academic excellence.
+                        </p>
+                        
+                        <div class="achievements-list">
+                            <h4>Leadership Roles:</h4>
+                            <ul>
+                                <li>Grade 11 Mathematics Society Member</li>
+                                <li>Tatak Sinko - Pillar Member (Filming/Editing & Music/Instruments)</li>
+                                <li>Classroom President</li>
+                                <li>Classroom Vice President</li>
+                                <li>Classroom Sergeant of Arms</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skills-used">
+                            <h4>Skills Applied:</h4>
+                            <div class="skills-tags">
+                                <span class="skill-tag">Leadership</span>
+                                <span class="skill-tag">Video Editing</span>
+                                <span class="skill-tag">Music Production</span>
+                                <span class="skill-tag">Student Governance</span>
+                                <span class="skill-tag">Event Organization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seminars and Workshops -->
+                <div class="experience-item">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <h3 class="experience-title">Seminars & Workshops Attended</h3>
+                            <span class="experience-period">2022 - 2024</span>
+                        </div>
+                        <p class="experience-company">Various Organizations</p>
+                        <p class="experience-description">
+                            Actively participated in numerous seminars and workshops to expand knowledge 
+                            in technology, leadership, and professional development. These experiences 
+                            provided valuable insights and networking opportunities.
+                        </p>
+                        
+                        <div class="achievements-list">
+                            <h4>Seminars Attended:</h4>
+                            <ul>
+                                <li>VAW Free Seminar</li>
+                                <li>Leadership Seminar</li>
+                                <li>Erovoutika</li>
+                                <li>Robotics Initial Arduino Based Programming Seminar</li>
+                                <li>Line Tracing Robot Building Seminar</li>
+                                <li>DOST-TAPI: Innovation</li>
+                                <li>DOST-FPRDI: Lawig Disenyo</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skills-used">
+                            <h4>Skills Gained:</h4>
+                            <div class="skills-tags">
+                                <span class="skill-tag">Arduino Programming</span>
+                                <span class="skill-tag">Robotics</span>
+                                <span class="skill-tag">Innovation</span>
+                                <span class="skill-tag">Leadership</span>
+                                <span class="skill-tag">Professional Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/arkendevv" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.facebook.com/share/19z5GCeerT/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.linkedin.com/in/arkendevv/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <p>&copy; 2024 Drei | ArkenDev Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
