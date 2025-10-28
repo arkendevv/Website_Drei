@@ -168,6 +168,98 @@
             color: #ff6b35;
         }
         
+        /* Dropdown Menu Styles */
+        .nav-dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 1rem 0;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu li {
+            margin: 0;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 0;
+        }
+        
+        .dropdown-menu a:hover {
+            background: rgba(255, 107, 53, 0.2);
+            color: #ff6b35;
+            transform: translateX(5px);
+        }
+        
+        .dropdown-menu a.active {
+            background: rgba(255, 107, 53, 0.3);
+            color: #ff6b35;
+        }
+        
+        .dropdown-toggle {
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .dropdown-toggle::after {
+            content: ' ▼';
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+        
+        .dropdown-toggle.active::after {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
         .hero, .projects-content, footer {
             position: relative;
             z-index: 10;
@@ -439,6 +531,7 @@
                         <ul class="dropdown-menu">
                             <li><a href="/projects" class="active">Portfolio Projects</a></li>
                             <li><a href="/works">Interactive Tools</a></li>
+                            <li><a href="/infix-to-postfix">Infix to Postfix</a></li>
                         </ul>
                     </li>
                     <li><a href="/contact">Contact</a></li>
@@ -508,6 +601,29 @@
                     </div>
                 </div>
 
+                <!-- Infix to Postfix Converter -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Infix to Postfix Converter</h3>
+                        <span class="project-status">Live</span>
+                    </div>
+                    <p class="project-description">
+                        An interactive web application that converts infix mathematical expressions to postfix notation using the Shunting Yard Algorithm. Features a clean, modern interface with real-time conversion, error handling, and example expressions. Demonstrates expertise in data structures, algorithms, and web development integration.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Shunting Yard Algorithm</span>
+                        <span class="tech-tag">Stack Data Structure</span>
+                        <span class="tech-tag">Web Development</span>
+                        <span class="tech-tag">Algorithm Implementation</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="/infix-to-postfix" class="project-link">Try Converter</a>
+                        <a href="#" class="project-link secondary">View Code</a>
+                    </div>
+                </div>
+
                 <!-- Future Projects Notice -->
                 <div class="project-card">
                     <div class="project-header">
@@ -543,6 +659,79 @@
             <p>&copy; 2024 Drei | ArkenDev Technologies. All rights reserved.</p>
         </div>
     </footer>
+    
+    <!-- Dropdown Overlay -->
+    <div id="dropdownOverlay" class="dropdown-overlay"></div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            const dropdownOverlay = document.getElementById('dropdownOverlay');
+            
+            dropdownToggles.forEach(toggle => {
+                const dropdown = toggle.parentElement.querySelector('.dropdown-menu');
+                
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Close all other dropdowns
+                    dropdownToggles.forEach(otherToggle => {
+                        if (otherToggle !== toggle) {
+                            const otherDropdown = otherToggle.parentElement.querySelector('.dropdown-menu');
+                            otherDropdown.classList.remove('show');
+                            otherToggle.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    dropdown.classList.toggle('show');
+                    toggle.classList.toggle('active');
+                    
+                    // Show/hide overlay
+                    if (dropdown.classList.contains('show')) {
+                        dropdownOverlay.classList.add('show');
+                    } else {
+                        dropdownOverlay.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Close dropdown when clicking overlay
+            dropdownOverlay.addEventListener('click', function() {
+                dropdownToggles.forEach(toggle => {
+                    const dropdown = toggle.parentElement.querySelector('.dropdown-menu');
+                    dropdown.classList.remove('show');
+                    toggle.classList.remove('active');
+                });
+                dropdownOverlay.classList.remove('show');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.nav-dropdown')) {
+                    dropdownToggles.forEach(toggle => {
+                        const dropdown = toggle.parentElement.querySelector('.dropdown-menu');
+                        dropdown.classList.remove('show');
+                        toggle.classList.remove('active');
+                    });
+                    dropdownOverlay.classList.remove('show');
+                }
+            });
+            
+            // Close dropdown on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    dropdownToggles.forEach(toggle => {
+                        const dropdown = toggle.parentElement.querySelector('.dropdown-menu');
+                        dropdown.classList.remove('show');
+                        toggle.classList.remove('active');
+                    });
+                    dropdownOverlay.classList.remove('show');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
 
